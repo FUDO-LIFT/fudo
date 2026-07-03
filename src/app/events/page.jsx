@@ -117,15 +117,24 @@ export default function EventsPage() {
             THE IRON IS QUIET... FOR NOW.
           </p>
           <p className="text-text-tertiary mb-6">
-            No upcoming sessions. Follow us for updates.
+            No upcoming sessions. Join our WhatsApp group or follow us on Instagram for updates.
           </p>
-          <a
-            href="https://instagram.com/fudoliftingclub"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="secondary">Follow on Instagram</Button>
-          </a>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <a
+              href="https://instagram.com/fudoliftingclub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button variant="secondary">Follow on Instagram</Button>
+            </a>
+            <a
+              href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button variant="primary">Join WhatsApp Group</Button>
+            </a>
+          </div>
         </div>
       ) : (
         <>

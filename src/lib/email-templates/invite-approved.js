@@ -24,6 +24,36 @@ export function buildInviteApprovedEmailHTML(name) {
       </a>
     </div>
 
+    <!-- Community Channels Card -->
+    <div style="background-color:#222222;border:1px solid #333333;border-radius:12px;padding:24px;margin-bottom:32px;text-align:center;">
+      <div style="font-size:16px;font-weight:700;color:#FFFFFF;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">
+        Join the Club Channels
+      </div>
+      <div style="font-size:14px;color:#A0A0A0;line-height:1.5;margin-bottom:20px;">
+        Join our official WhatsApp group for real-time updates and follow our Instagram for session recaps and announcements.
+      </div>
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:0 auto;">
+        <tr>
+          <td align="center">
+            <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <tr>
+                <td style="padding: 0 8px;">
+                  <a href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t" style="display:inline-block;background-color:#25D366;color:#FFFFFF;font-weight:600;font-size:12px;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border-radius:6px;">
+                    Join WhatsApp
+                  </a>
+                </td>
+                <td style="padding: 0 8px;">
+                  <a href="https://instagram.com/fudoliftingclub" style="display:inline-block;background-color:#FF1A1A;color:#FFFFFF;font-weight:600;font-size:12px;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border-radius:6px;">
+                    Instagram
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
     <!-- Divider -->
     <div style="height:1px;background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);margin-bottom:24px;"></div>
 

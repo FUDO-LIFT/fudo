@@ -114,22 +114,36 @@ export default function UpcomingPreview({ initialEvents }) {
                 NO SESSIONS YET
               </p>
               <p className="text-text-secondary text-sm md:text-base mb-8 max-w-sm mx-auto">
-                New sessions drop regularly. Follow us on Instagram to be the
-                first to know.
+                New sessions drop regularly. Follow our Instagram or join the WhatsApp group to stay updated.
               </p>
-              <a
-                href="https://instagram.com/fudoliftingclub"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button
-                  variant="secondary"
-                  size="md"
-                  className="font-display tracking-wider"
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a
+                  href="https://instagram.com/fudoliftingclub"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  FOLLOW @FUDOLIFTINGCLUB
-                </Button>
-              </a>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    className="font-display tracking-wider w-full sm:w-auto"
+                  >
+                    FOLLOW @FUDOLIFTINGCLUB
+                  </Button>
+                </a>
+                <a
+                  href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className="font-display tracking-wider w-full sm:w-auto"
+                  >
+                    JOIN WHATSAPP GROUP
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
         ) : (

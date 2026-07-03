@@ -85,6 +85,23 @@ export function buildRegistrationConfirmationEmailHTML(
       Please arrive 10 minutes before the session starts. Respect the platform, rack your weights, and leave your ego at the door.
     </div>
 
+    <!-- WhatsApp Group Banner -->
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color:#222222;border:1px solid #333333;border-radius:12px;margin-bottom:28px;border-collapse:collapse;">
+      <tr>
+        <td style="padding:16px;text-align:center;">
+          <div style="font-size:14px;font-weight:700;color:#FFFFFF;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">
+            📢 Join WhatsApp Group
+          </div>
+          <div style="font-size:13px;color:#A0A0A0;line-height:1.5;margin-bottom:12px;">
+            Join our official WhatsApp group to get real-time updates and connect with the lifters for this session.
+          </div>
+          <a href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t" style="display:inline-block;background-color:#25D366;color:#FFFFFF;font-weight:600;font-size:12px;letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;padding:8px 16px;border-radius:6px;">
+            Join WhatsApp Group
+          </a>
+        </td>
+      </tr>
+    </table>
+
     <!-- Divider -->
     <div style="height:1px;background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);margin-bottom:20px;"></div>
 

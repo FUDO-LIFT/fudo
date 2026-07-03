@@ -172,7 +172,7 @@ export default function Footer() {
                 <Instagram size={28} />
               </a>
               <a
-                href="https://wa.me/"
+                href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 bg-white/5 rounded-full text-text-secondary hover:text-white hover:bg-brand-red/20 hover:shadow-[0_0_15px_rgba(255,26,26,0.2)] transition-all duration-300 ring-1 ring-white/10"

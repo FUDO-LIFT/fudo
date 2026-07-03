@@ -8,6 +8,11 @@ import { cn } from "@/lib/utils";
 export default function AdminBottomTabs() {
   const pathname = usePathname();
 
+  // Hide bottom tab navigation on subpages (e.g., creating/editing events, registrations, checkins)
+  // to avoid overlapping with fixed bottom action bars on mobile.
+  const isSubpage = pathname.split("/").filter(Boolean).length > 2;
+  if (isSubpage) return null;
+
   const tabs = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/events", label: "Events", icon: Calendar },

@@ -46,8 +46,10 @@ export function buildBaseEmailLayout(title, contentHtml) {
                 <br />
                 Immovable. Unshakeable. On Fire. 🔥
               </div>
-              <div style="margin-top:16px;">
-                <a href="https://instagram.com/fudoliftingclub" style="color:#FF1A1A;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Follow on Instagram</a>
+              <div style="margin-top:16px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">
+                <a href="https://instagram.com/fudoliftingclub" style="color:#FF1A1A;text-decoration:none;">Instagram</a>
+                <span style="color:#333333;margin:0 12px;">|</span>
+                <a href="https://chat.whatsapp.com/Jl32ETp8rWMD8SYWRzTdTf?mode=gi_t" style="color:#25D366;text-decoration:none;">WhatsApp Group</a>
               </div>
             </td>
           </tr>

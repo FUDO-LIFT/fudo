@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { Upload, X, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { showToast } from "@/components/ui/Toast";
 
 export default function ImageUpload({ value, onChange, className }) {
   const [uploading, setUploading] = useState(false);
@@ -12,6 +13,14 @@ export default function ImageUpload({ value, onChange, className }) {
   const handleFileSelect = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // Check size limit: 4MB (Vercel limit is 4.5MB)
+    const MAX_SIZE = 4 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      showToast("File is too large. Maximum size is 4MB.", "error");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
 
     try {
       setUploading(true);
@@ -29,14 +38,26 @@ export default function ImageUpload({ value, onChange, className }) {
       });
 
       if (!res.ok) {
-        const errorData = await res.json();
-        throw new Error(errorData.error || "Upload failed");
+        let errorMessage = "Upload failed";
+        try {
+          const errorData = await res.json();
+          errorMessage = errorData.error || errorMessage;
+        } catch {
+          // In case of non-JSON error (e.g. Vercel 413 "Payload Too Large" plain text response)
+          try {
+            const text = await res.text();
+            errorMessage = text || errorMessage;
+          } catch {}
+        }
+        throw new Error(errorMessage);
       }
 
       const data = await res.json();
       onChange(data.url);
+      showToast("Banner uploaded successfully!", "success");
     } catch (err) {
       console.error("Error uploading image:", err);
+      showToast(err.message || "Error uploading image", "error");
       setPreview(value || null); // Revert on failure
     } finally {
       setUploading(false);
@@ -89,7 +110,7 @@ export default function ImageUpload({ value, onChange, className }) {
               Click to upload banner
             </p>
             <p className="text-[10px] text-text-tertiary mt-1 uppercase tracking-widest font-mono font-bold">
-              Max 5MB (16:9 recommended)
+              Max 4MB (16:9 recommended)
             </p>
           </>
         )}

@@ -10,10 +10,10 @@ export async function POST(request) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
+    // Validate file size (max 4MB to fit within Vercel's 4.5MB payload limit)
+    if (file.size > 4 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "File too large (max 5MB)" },
+        { error: "File too large (max 4MB)" },
         { status: 400 },
       );
     }
