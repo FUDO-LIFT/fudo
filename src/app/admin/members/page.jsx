@@ -13,6 +13,7 @@ import {
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import { getInitials, getInitialsColor, formatDate } from "@/lib/utils";
+import { showToast } from "@/components/ui/Toast";
 
 export default function MembersPage() {
   const [members, setMembers] = useState([]);
@@ -24,6 +25,33 @@ export default function MembersPage() {
     mostActive: "...",
   });
   const [selectedMember, setSelectedMember] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    setConfirmDelete(false);
+  }, [selectedMember]);
+
+  const handleDeleteMember = async () => {
+    if (!selectedMember) return;
+    try {
+      setDeleting(true);
+      const res = await fetch(`/api/admin/members?userId=${selectedMember.user_id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to delete member");
+
+      showToast("Member deleted successfully", "success");
+      setMembers((prev) => prev.filter((m) => m.id !== selectedMember.id));
+      setSelectedMember(null);
+    } catch (err) {
+      console.error("Error deleting member:", err);
+      showToast(err.message || "Error deleting member", "error");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   useEffect(() => {
     async function fetchMembers() {
@@ -296,6 +324,40 @@ export default function MembersPage() {
                 <span className="text-text-tertiary">TOTAL SESSIONS</span>
                 <span className="text-emerald-400 font-bold">{selectedMember.attendanceCount} check-ins</span>
               </div>
+            </div>
+
+            {/* Modal Actions */}
+            <div className="p-5 border-t border-white/5 bg-black/10">
+              {confirmDelete ? (
+                <div className="space-y-3">
+                  <p className="text-[10px] text-text-tertiary uppercase tracking-wider text-center font-mono">
+                    Permanent action. Delete all data?
+                  </p>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={handleDeleteMember}
+                      disabled={deleting}
+                      className="flex-1 bg-brand-red hover:bg-brand-red-dark text-white text-xs font-display tracking-widest py-3 rounded-xl transition-all active:scale-[0.98] disabled:opacity-50 font-bold"
+                    >
+                      {deleting ? "DELETING..." : "CONFIRM DELETE"}
+                    </button>
+                    <button
+                      onClick={() => setConfirmDelete(false)}
+                      disabled={deleting}
+                      className="flex-1 bg-white/5 hover:bg-white/10 text-white text-xs font-display tracking-widest py-3 rounded-xl transition-all active:scale-[0.98] disabled:opacity-50 font-bold"
+                    >
+                      CANCEL
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setConfirmDelete(true)}
+                  className="w-full bg-transparent hover:bg-brand-red/10 border border-brand-red/30 hover:border-brand-red text-brand-red text-xs font-display tracking-widest py-3 rounded-xl transition-all active:scale-[0.98] font-bold"
+                >
+                  DELETE MEMBER
+                </button>
+              )}
             </div>
           </div>
         </div>

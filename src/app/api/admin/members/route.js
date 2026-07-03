@@ -60,3 +60,49 @@ export async function GET() {
     );
   }
 }
+
+export async function DELETE(request) {
+  try {
+    const session = await auth();
+    if (!session?.user || session.user.role !== "admin") {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const userId = searchParams.get("userId");
+
+    if (!userId) {
+      return NextResponse.json({ error: "User ID is required" }, { status: 400 });
+    }
+
+    await connectToDatabase();
+
+    // Verify the profile exists and that we aren't deleting an admin
+    const profile = await Profile.findOne({ userId });
+    if (!profile) {
+      return NextResponse.json({ error: "Member profile not found" }, { status: 404 });
+    }
+
+    if (profile.role === "admin") {
+      return NextResponse.json(
+        { error: "Cannot delete an admin account" },
+        { status: 400 }
+      );
+    }
+
+    // Clean up all user references in the database
+    await Promise.all([
+      Registration.deleteMany({ userId }),
+      Profile.deleteOne({ userId }),
+      User.deleteOne({ _id: userId }),
+    ]);
+
+    return NextResponse.json({ success: true, message: "Member deleted successfully" });
+  } catch (error) {
+    console.error("Admin delete member error:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to delete member" },
+      { status: 500 }
+    );
+  }
+}
