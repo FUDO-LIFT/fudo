@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /profile
+
+Sitemap: https://webapp-fudo.vercel.app/sitemap.xml
