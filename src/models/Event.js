@@ -39,6 +39,7 @@ const EventSchema = new Schema({
   price: { type: Number, default: 0 },
   currency: { type: String, default: "INR" },
   registrationOpen: { type: Boolean, default: true },
+  publishedEmailSent: { type: Boolean, default: false },
   status: {
     type: String,
     enum: ["draft", "upcoming", "live", "completed", "cancelled"],

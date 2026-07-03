@@ -6,6 +6,10 @@ import { connectToDatabase } from "@/lib/mongodb/mongoose";
 import { getCurrentUser } from "@/lib/auth/helpers";
 import Event from "@/models/Event";
 import mongoose from "mongoose";
+import Profile from "@/models/Profile";
+import User from "@/models/User";
+import { sendNewEventNotificationEmail } from "@/lib/mail";
+import { WORKOUT_TYPES, DIFFICULTY_LEVELS } from "@/lib/constants";
 
 export async function createEvent(data) {
   try {
@@ -33,10 +37,16 @@ export async function createEvent(data) {
       maxParticipants: data.max_participants,
       requiresApproval: data.requires_approval,
       status: data.status,
+      publishedEmailSent: data.status === "upcoming",
       createdBy: new mongoose.Types.ObjectId(user.id),
     };
 
-    await Event.create(sanitizedData);
+    const newEvent = await Event.create(sanitizedData);
+
+    if (data.status === "upcoming") {
+      await sendEventNotificationToAllUsers(newEvent);
+    }
+
     revalidatePath("/admin/events");
     revalidatePath("/events");
     revalidatePath("/");
@@ -51,6 +61,11 @@ export async function updateEvent(id, data) {
   await connectToDatabase();
   const user = await getCurrentUser();
   if (!user) throw new Error("Unauthorized");
+
+  const existingEvent = await Event.findById(id);
+  if (!existingEvent) {
+    throw new Error("Event not found");
+  }
 
   // Map snake_case form data to camelCase model fields
   const updateData = {};
@@ -77,6 +92,14 @@ export async function updateEvent(id, data) {
   if ("requires_approval" in data)
     updateData.requiresApproval = data.requires_approval;
   if ("status" in data) updateData.status = data.status;
+
+  const isTransitioningToPublished =
+    data.status === "upcoming" &&
+    !existingEvent.publishedEmailSent;
+
+  if (isTransitioningToPublished) {
+    updateData.publishedEmailSent = true;
+  }
   updateData.updatedAt = new Date();
 
   const result = await Event.updateOne(
@@ -87,6 +110,14 @@ export async function updateEvent(id, data) {
   if (result.matchedCount === 0) {
     throw new Error("Event not found");
   }
+
+  if (isTransitioningToPublished) {
+    const updatedEventDoc = await Event.findById(id);
+    if (updatedEventDoc) {
+      await sendEventNotificationToAllUsers(updatedEventDoc);
+    }
+  }
+
   revalidatePath("/admin/events");
   revalidatePath(`/admin/events/${id}/edit`);
   revalidatePath("/events");
@@ -122,4 +153,74 @@ export async function unarchiveEvent(id) {
     { $set: { archivedAt: null } },
   );
   revalidatePath("/admin/events");
+}
+
+async function sendEventNotificationToAllUsers(eventDoc) {
+  try {
+    const dateStr = new Date(eventDoc.eventDate).toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+
+    const timeStr = `${eventDoc.startTime} - ${eventDoc.endTime || ""}`;
+    let baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL;
+    if (!baseUrl && process.env.VERCEL_URL) {
+      baseUrl = `https://${process.env.VERCEL_URL}`;
+    }
+    if (!baseUrl) {
+      baseUrl = "https://fudo-dusky.vercel.app";
+    }
+    baseUrl = baseUrl.replace(/\/$/, "");
+
+    const eventUrl = `${baseUrl}/events/${eventDoc.slug}`;
+
+    let absoluteBannerUrl = null;
+    if (eventDoc.bannerUrl) {
+      if (eventDoc.bannerUrl.startsWith("http://") || eventDoc.bannerUrl.startsWith("https://")) {
+        absoluteBannerUrl = eventDoc.bannerUrl;
+      } else {
+        absoluteBannerUrl = `${baseUrl}${eventDoc.bannerUrl.startsWith("/") ? "" : "/"}${eventDoc.bannerUrl}`;
+      }
+    }
+
+    // Get all registered users who are not admins
+    const profiles = await Profile.find({ role: { $ne: "admin" } }).populate("userId");
+
+    // Translate constants to labels
+    const workoutTypeLabel = WORKOUT_TYPES[eventDoc.workoutType] || eventDoc.workoutType;
+    const difficultyLabel = DIFFICULTY_LEVELS[eventDoc.difficulty] || eventDoc.difficulty;
+
+    // Send emails in parallel
+    const emailPromises = profiles.map(async (profile) => {
+      if (profile.userId && profile.userId.email) {
+        return sendNewEventNotificationEmail(
+          profile.userId.email,
+          profile.fullName || profile.userId.fullName || "Lifter",
+          {
+            eventTitle: eventDoc.title,
+            eventDate: dateStr,
+            eventTime: timeStr,
+            locationName: eventDoc.locationName,
+            locationUrl: eventDoc.locationUrl,
+            workoutTypeLabel,
+            difficultyLabel,
+            maxParticipants: eventDoc.maxParticipants,
+            eventType: eventDoc.eventType,
+            price: eventDoc.price,
+            currency: eventDoc.currency,
+            description: eventDoc.description,
+            bannerUrl: absoluteBannerUrl,
+            eventUrl,
+          }
+        );
+      }
+    });
+
+    await Promise.allSettled(emailPromises);
+    console.log(`[SMTP] Dispatched event notification emails for event ID: ${eventDoc._id}`);
+  } catch (error) {
+    console.error("Error sending bulk event notification emails:", error);
+  }
 }

@@ -5,6 +5,7 @@ import { buildInviteApprovedEmailHTML } from "./email-templates/invite-approved"
 import { buildInviteRejectedEmailHTML } from "./email-templates/invite-rejected";
 import { buildThankYouEventEmailHTML } from "./email-templates/thank-you-event";
 import { buildRegistrationConfirmationEmailHTML } from "./email-templates/registration-confirmation";
+import { buildNewEventEmailHTML } from "./email-templates/new-event";
 
 // Create nodemailer transport using SMTP settings from environment variables
 const transporter = nodemailer.createTransport({
@@ -130,6 +131,25 @@ export async function sendThankYouEventEmail(to, name, eventTitle) {
     return info;
   } catch (error) {
     console.error("[SMTP] Error sending Thank You email:", error);
+    throw error;
+  }
+}
+
+export async function sendNewEventNotificationEmail(to, name, eventDetails) {
+  console.log("[SMTP] Sending New Event Notification to:", to);
+  try {
+    const info = await transporter.sendMail({
+      from: FROM_EMAIL,
+      to,
+      subject: `New Session: ${eventDetails.eventTitle} — FUDO`,
+      html: buildNewEventEmailHTML({
+        name,
+        ...eventDetails,
+      }),
+    });
+    return info;
+  } catch (error) {
+    console.error("[SMTP] Error sending new event notification email:", error);
     throw error;
   }
 }
