@@ -1,5 +1,12 @@
 export default function sitemap() {
-  const baseUrl = "https://webapp-fudo.vercel.app";
+  let baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL;
+  if (!baseUrl && process.env.VERCEL_URL) {
+    baseUrl = `https://${process.env.VERCEL_URL}`;
+  }
+  if (!baseUrl) {
+    baseUrl = "https://fudo-dusky.vercel.app";
+  }
+  baseUrl = baseUrl.replace(/\/$/, "");
   return [
     {
       url: baseUrl,

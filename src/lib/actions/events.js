@@ -170,7 +170,7 @@ async function sendEventNotificationToAllUsers(eventDoc) {
       baseUrl = `https://${process.env.VERCEL_URL}`;
     }
     if (!baseUrl) {
-      baseUrl = "https://fudo-dusky.vercel.app";
+      baseUrl = "https://fudo-ps0vtz7u0-fudo1.vercel.app";
     }
     baseUrl = baseUrl.replace(/\/$/, "");
 

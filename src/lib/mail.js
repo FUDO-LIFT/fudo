@@ -18,7 +18,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const FROM_EMAIL = process.env.EMAIL_FROM || "FUDO Lifting Club <psuriya1224@gmail.com>";
+const FROM_EMAIL = process.env.EMAIL_FROM;
 
 export async function sendRegistrationConfirmationEmail(
   to,
