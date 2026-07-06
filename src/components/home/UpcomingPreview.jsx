@@ -169,13 +169,21 @@ export default function UpcomingPreview({ initialEvents }) {
                         <div className="relative h-44 bg-bg-elevated flex items-center justify-center overflow-hidden rounded-t-2xl">
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
                           {event.banner_url ? (
-                            <Image
-                              src={event.banner_url}
-                              alt={event.title}
-                              fill
-                              sizes="(max-width: 768px) 100vw, 33vw"
-                              className="object-cover opacity-60 group-hover/card:opacity-100 group-hover/card:scale-110 transition-all duration-700 grayscale"
-                            />
+                            <>
+                              <Image
+                                src={event.banner_url}
+                                alt=""
+                                fill
+                                className="object-cover opacity-20 blur-md transition-all duration-700"
+                              />
+                              <Image
+                                src={event.banner_url}
+                                alt={event.title}
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-contain opacity-70 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-700 z-10"
+                              />
+                            </>
                           ) : (
                             <span className="font-display text-4xl text-text-tertiary/20 z-0">
                               不動

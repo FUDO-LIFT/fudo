@@ -55,6 +55,7 @@ export default function LoginPage() {
             alt="FUDO"
             width={56}
             height={56}
+            priority
             className="mx-auto mb-3"
           />
 

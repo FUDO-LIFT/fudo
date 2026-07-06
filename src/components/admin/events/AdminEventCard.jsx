@@ -34,11 +34,18 @@ export default function AdminEventCard({ event, onArchive, onDelete }) {
       {/* Banner/Status Header */}
       <div className="relative h-32 bg-bg-elevated overflow-hidden">
         {event.banner_url ? (
-          <img
-            src={event.banner_url}
-            alt={event.title}
-            className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover/card:opacity-60 transition-opacity"
-          />
+          <>
+            <img
+              src={event.banner_url}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm scale-110"
+            />
+            <img
+              src={event.banner_url}
+              alt={event.title}
+              className="absolute inset-0 w-full h-full object-contain grayscale opacity-60 group-hover/card:opacity-90 transition-opacity"
+            />
+          </>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center opacity-10">
             <span className="font-display text-4xl">FUDO</span>

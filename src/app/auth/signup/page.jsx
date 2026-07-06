@@ -308,6 +308,7 @@ export default function SignupPage() {
             alt="FUDO"
             width={56}
             height={56}
+            priority
             className="mx-auto mb-3"
           />
           <h1 className="font-display text-2xl tracking-wider">

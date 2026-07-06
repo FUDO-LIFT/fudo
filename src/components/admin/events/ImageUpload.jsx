@@ -110,8 +110,13 @@ export default function ImageUpload({ value, onChange, className }) {
           <>
             <img
               src={preview}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm scale-110"
+            />
+            <img
+              src={preview}
               alt="Preview"
-              className="w-full h-full object-cover"
+              className="relative w-full h-full object-contain z-10"
             />
             {!uploading && (
               <button

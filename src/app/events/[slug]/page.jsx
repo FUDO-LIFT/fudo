@@ -79,26 +79,26 @@ export default function EventDetailPage() {
   };
 
   return (
-    <div className="pb-24">
+    <div className="-mt-32 pb-24">
       {/* Hero Banner */}
-      <div className="relative h-56 md:h-72 bg-bg-elevated flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/50 to-transparent z-10" />
+      <div className="relative h-64 md:h-80 bg-bg-elevated flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/30 to-transparent z-10" />
         <motion.div
           initial={{ scale: 1 }}
-          animate={{ scale: 1.05 }}
+          animate={{ scale: 1.02 }}
           transition={{ duration: 10, ease: "easeOut" }}
-          className="absolute inset-0 flex items-center justify-center"
+          className="absolute inset-0 w-full h-full"
         >
           {event.banner_url ? (
             <Image
               src={event.banner_url}
-              alt={event.title}
+              alt=""
               fill
               priority
-              className="object-cover z-0 opacity-50 grayscale"
+              className="object-cover z-0 opacity-15 blur-lg"
             />
           ) : (
-            <span className="font-display text-6xl md:text-8xl text-text-tertiary/10 z-0">
+            <span className="font-display text-5xl md:text-6xl text-text-tertiary/10 z-0 flex items-center justify-center h-full">
               不動
             </span>
           )}
@@ -107,7 +107,7 @@ export default function EventDetailPage() {
         {/* Back arrow */}
         <Link
           href="/events"
-          className="absolute top-4 left-4 z-20 p-2 bg-bg-primary/60 backdrop-blur-sm rounded-lg text-text-primary hover:bg-bg-primary transition-colors"
+          className="absolute top-28 left-4 z-20 p-2 bg-bg-primary/60 backdrop-blur-sm rounded-lg text-text-primary hover:bg-bg-primary transition-colors"
         >
           <ArrowLeft size={20} />
         </Link>
@@ -115,7 +115,7 @@ export default function EventDetailPage() {
         {/* Share button */}
         <button
           onClick={handleShare}
-          className="absolute top-4 right-4 z-20 p-2 bg-bg-primary/60 backdrop-blur-sm rounded-lg text-text-primary hover:bg-bg-primary transition-colors"
+          className="absolute top-28 right-4 z-20 p-2 bg-bg-primary/60 backdrop-blur-sm rounded-lg text-text-primary hover:bg-bg-primary transition-colors"
         >
           <Share2 size={20} />
         </button>
@@ -141,6 +141,17 @@ export default function EventDetailPage() {
             {event.title}
           </h1>
         </div>
+
+        {/* Event Poster (Full width, Legible & Responsive) */}
+        {event.banner_url && (
+          <div className="mb-6 rounded-2xl overflow-hidden border border-border-subtle shadow-2xl bg-bg-secondary flex justify-center">
+            <img
+              src={event.banner_url}
+              alt={event.title}
+              className="w-full h-auto object-contain max-h-[75vh]"
+            />
+          </div>
+        )}
 
         {/* Info Grid */}
         <div className="space-y-4 mb-8 p-4 bg-bg-secondary rounded-xl border border-border-subtle">

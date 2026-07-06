@@ -37,6 +37,7 @@ export default function Navbar() {
                 alt="FUDO Lifting Club"
                 width={64}
                 height={64}
+                priority
                 className="relative z-10 w-12 h-12 md:w-16 md:h-16"
               />
             </div>
