@@ -14,10 +14,10 @@ export default function ImageUpload({ value, onChange, className }) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Check size limit: 4MB (Vercel limit is 4.5MB)
-    const MAX_SIZE = 4 * 1024 * 1024;
+    // Check size limit: 10MB (Cloudinary handles large uploads seamlessly)
+    const MAX_SIZE = 10 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
-      showToast("File is too large. Maximum size is 4MB.", "error");
+      showToast("File is too large. Maximum size is 10MB.", "error");
       if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
@@ -28,32 +28,56 @@ export default function ImageUpload({ value, onChange, className }) {
       const localPreview = URL.createObjectURL(file);
       setPreview(localPreview);
 
-      // Upload to MongoDB GridFS via API route
-      const formData = new FormData();
-      formData.append("file", file);
+      const timestamp = Math.round(new Date().getTime() / 1000);
+      const folder = "event-banners";
 
-      const res = await fetch("/api/upload", {
+      // 1. Get Signature from API
+      const signRes = await fetch("/api/upload/sign", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paramsToSign: { timestamp, folder },
+        }),
       });
 
-      if (!res.ok) {
-        let errorMessage = "Upload failed";
-        try {
-          const errorData = await res.json();
-          errorMessage = errorData.error || errorMessage;
-        } catch {
-          // In case of non-JSON error (e.g. Vercel 413 "Payload Too Large" plain text response)
-          try {
-            const text = await res.text();
-            errorMessage = text || errorMessage;
-          } catch {}
+      if (!signRes.ok) {
+        throw new Error("Failed to generate upload signature");
+      }
+
+      const { signature } = await signRes.json();
+
+      // 2. Upload directly to Cloudinary
+      const cloudinaryFormData = new FormData();
+      cloudinaryFormData.append("file", file);
+      cloudinaryFormData.append("api_key", process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY || "");
+      cloudinaryFormData.append("timestamp", timestamp.toString());
+      cloudinaryFormData.append("folder", folder);
+      cloudinaryFormData.append("signature", signature);
+
+      const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+      if (!cloudName) {
+        throw new Error("Cloudinary cloud name is not configured");
+      }
+
+      const uploadRes = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+        {
+          method: "POST",
+          body: cloudinaryFormData,
         }
+      );
+
+      if (!uploadRes.ok) {
+        let errorMessage = "Cloudinary upload failed";
+        try {
+          const errorData = await uploadRes.json();
+          errorMessage = errorData.error?.message || errorMessage;
+        } catch {}
         throw new Error(errorMessage);
       }
 
-      const data = await res.json();
-      onChange(data.url);
+      const data = await uploadRes.json();
+      onChange(data.secure_url);
       showToast("Banner uploaded successfully!", "success");
     } catch (err) {
       console.error("Error uploading image:", err);
@@ -110,7 +134,7 @@ export default function ImageUpload({ value, onChange, className }) {
               Click to upload banner
             </p>
             <p className="text-[10px] text-text-tertiary mt-1 uppercase tracking-widest font-mono font-bold">
-              Max 4MB (16:9 recommended)
+              Max 10MB (16:9 recommended)
             </p>
           </>
         )}

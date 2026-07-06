@@ -19,6 +19,7 @@ import { useState } from "react";
 
 export default function AdminEventCard({ event, onArchive, onDelete }) {
   const [showMenu, setShowMenu] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const statusColors = {
     draft: "default",
@@ -74,28 +75,37 @@ export default function AdminEventCard({ event, onArchive, onDelete }) {
                   >
                     <Edit2 size={14} /> Edit Event
                   </Link>
-                  <button className="w-full flex items-center gap-2 px-4 py-2 text-xs text-text-secondary hover:bg-white/5 hover:text-white transition-colors">
-                    <Copy size={14} /> Duplicate
+                  <button
+                    onClick={() => {
+                      setShowMenu(false);
+                      setShowDeleteModal(true);
+                    }}
+                    className="w-full flex items-center gap-2 px-4 py-2 text-xs text-brand-red hover:bg-brand-red/10 transition-colors"
+                  >
+                    <Trash2 size={14} /> Delete Event
                   </button>
                   <div className="h-px bg-white/5 my-1" />
                   {event.archived_at ? (
-                    <button className="w-full flex items-center gap-2 px-4 py-2 text-xs text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+                    <button
+                      onClick={() => {
+                        setShowMenu(false);
+                        onArchive?.(event.id);
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                    >
                       <Archive size={14} /> Unarchive
                     </button>
                   ) : (
                     <button
-                      onClick={() => onArchive?.(event.id)}
+                      onClick={() => {
+                        setShowMenu(false);
+                        onArchive?.(event.id);
+                      }}
                       className="w-full flex items-center gap-2 px-4 py-2 text-xs text-text-tertiary hover:bg-white/5 hover:text-white transition-colors"
                     >
                       <Archive size={14} /> Archive
                     </button>
                   )}
-                  <button
-                    onClick={() => onDelete?.(event.id)}
-                    className="w-full flex items-center gap-2 px-4 py-2 text-xs text-brand-red hover:bg-brand-red/10 transition-colors"
-                  >
-                    <Trash2 size={14} /> Delete
-                  </button>
                 </div>
               </>
             )}
@@ -174,6 +184,45 @@ export default function AdminEventCard({ event, onArchive, onDelete }) {
           </Link>
         </div>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-bg-elevated border border-border-subtle rounded-2xl p-6 shadow-2xl space-y-6">
+            <div className="space-y-2">
+              <h4 className="font-display text-lg tracking-wider text-white uppercase">
+                Delete Session?
+              </h4>
+              <p className="text-xs text-text-tertiary leading-relaxed">
+                Are you sure you want to permanently delete <span className="text-white font-semibold">"{event.title}"</span>? This action is irreversible.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button
+                variant="secondary"
+                size="sm"
+                fullWidth
+                onClick={() => setShowDeleteModal(false)}
+                className="h-10 text-[10px] tracking-[0.2em] font-display"
+              >
+                CANCEL
+              </Button>
+              <Button
+                variant="brand"
+                size="sm"
+                fullWidth
+                onClick={async () => {
+                  setShowDeleteModal(false);
+                  await onDelete?.(event.id);
+                }}
+                className="h-10 text-[10px] tracking-[0.2em] font-display bg-brand-red hover:bg-brand-red/90 border-transparent"
+              >
+                DELETE
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </Card>
   );
 }

@@ -40,6 +40,37 @@ export async function GET() {
         .lean(),
     ]);
 
+    // Calculate check-in rate for the last 5 past sessions
+    const last5Events = await Event.find({
+      status: { $ne: "draft" },
+      $or: [
+        { eventDate: { $lte: new Date() } },
+        { status: "completed" },
+      ],
+      archivedAt: null,
+    })
+      .sort({ eventDate: -1 })
+      .limit(5)
+      .select("_id")
+      .lean();
+
+    const last5EventIds = last5Events.map((e) => e._id);
+    let checkInRate = 0;
+    if (last5EventIds.length > 0) {
+      const [totalConfirmed, totalCheckedIn] = await Promise.all([
+        Registration.countDocuments({
+          eventId: { $in: last5EventIds },
+          status: "confirmed",
+        }),
+        Registration.countDocuments({
+          eventId: { $in: last5EventIds },
+          status: "confirmed",
+          checkedIn: true,
+        }),
+      ]);
+      checkInRate = totalConfirmed > 0 ? Math.round((totalCheckedIn / totalConfirmed) * 100) : 0;
+    }
+
     // Enrich pending registrations with profile + event data
     const userIds = recentRegistrations.map((r) => r.userId);
     const eventIds = recentRegistrations.map((r) => r.eventId);
@@ -84,6 +115,7 @@ export async function GET() {
         totalRegistrations,
         pendingRegistrations,
         totalMembers,
+        checkInRate,
       },
       pendingApprovals: enrichedPending,
       nextEvent: nextEvent

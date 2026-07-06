@@ -1,6 +1,9 @@
 export const edgeConfig = {
   providers: [], // Providers are defined in the main config to avoid Edge runtime Node wrapper issues
-  session: { strategy: "jwt" },
+  session: { 
+    strategy: "jwt",
+    maxAge: 30 * 24 * 60 * 60, // 30 days (persistent)
+  },
   pages: {
     signIn: "/auth/login",
     newUser: "/profile/setup",

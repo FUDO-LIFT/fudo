@@ -42,10 +42,8 @@ export default function AdminEventsPage() {
   };
 
   const handleDelete = async (id) => {
-    if (confirm("Permanently delete this event? This cannot be undone.")) {
-      await deleteEvent(id);
-      fetchEvents();
-    }
+    await deleteEvent(id);
+    fetchEvents();
   };
 
   const filteredEvents = events.filter((event) => {

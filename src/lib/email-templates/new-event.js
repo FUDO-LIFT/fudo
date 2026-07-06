@@ -42,6 +42,15 @@ export function buildNewEventEmailHTML({
     `
     : "";
 
+  const bannerImageSection = bannerUrl
+    ? `
+    <!-- Event Banner -->
+    <div style="margin-bottom:24px; overflow:hidden; border-radius:12px; border:1px solid #333333;">
+      <img src="${bannerUrl}" alt="${eventTitle}" style="width:100%; max-width:100%; height:auto; display:block; object-fit:cover; border-radius:12px;" />
+    </div>
+    `
+    : "";
+
   const content = `
     <!-- Category Header -->
     <div style="font-size:11px;color:#FF1A1A;text-transform:uppercase;letter-spacing:3px;margin-bottom:6px;font-weight:700;">
@@ -54,6 +63,8 @@ export function buildNewEventEmailHTML({
     <div style="font-size:14px;color:#C0C0C0;line-height:1.5;margin-bottom:24px;">
       A new training session has been scheduled at FUDO. Check out the details below and secure your spot.
     </div>
+
+    ${bannerImageSection}
 
     <!-- Event Details Card -->
     <div style="background-color:#222222;border:1px solid #333333;border-radius:12px;padding:20px;margin-bottom:24px;">

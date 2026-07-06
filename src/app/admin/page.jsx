@@ -55,7 +55,7 @@ export default function AdminDashboard() {
         totalMembers: data.stats.totalMembers || 0,
         pendingApprovals: data.stats.pendingRegistrations || 0,
         upcomingEvents: data.stats.upcomingEvents || 0,
-        checkInRate: 0, // calculated separately if needed
+        checkInRate: data.stats.checkInRate || 0,
       });
     } catch (err) {
       console.error("Error fetching admin dashboard data:", err);
