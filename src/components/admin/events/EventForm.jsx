@@ -237,52 +237,7 @@ export default function EventForm({
           </div>
 
           <div className="space-y-6">
-            <div className="flex items-center gap-2 mb-2 text-text-tertiary">
-              <Dumbbell size={16} />
-              <h2 className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-                Training Details
-              </h2>
-            </div>
-
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-text-secondary uppercase font-bold tracking-widest pl-1">
-                    Type
-                  </label>
-                  <select
-                    value={formData.workout_type}
-                    onChange={(e) =>
-                      setFormData({ ...formData, workout_type: e.target.value })
-                    }
-                    className="w-full bg-bg-secondary border border-border-subtle rounded-xl py-4 px-4 text-sm outline-none appearance-none focus:border-brand-red transition-all"
-                  >
-                    {Object.entries(WORKOUT_TYPES).map(([val, label]) => (
-                      <option key={val} value={val}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-text-secondary uppercase font-bold tracking-widest pl-1">
-                    Level
-                  </label>
-                  <select
-                    value={formData.difficulty}
-                    onChange={(e) =>
-                      setFormData({ ...formData, difficulty: e.target.value })
-                    }
-                    className="w-full bg-bg-secondary border border-border-subtle rounded-xl py-4 px-4 text-sm appearance-none outline-none focus:border-brand-red transition-all"
-                  >
-                    {Object.entries(DIFFICULTY_LEVELS).map(([val, label]) => (
-                      <option key={val} value={val}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
 
               <div className="space-y-1.5">
                 <label className="text-xs font-mono text-text-secondary uppercase font-bold tracking-widest pl-1">

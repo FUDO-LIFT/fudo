@@ -363,11 +363,6 @@ export default function ProfilePage() {
                               >
                                 {reg.status}
                               </Badge>
-                              {reg.events.difficulty && (
-                                <span className="text-[10px] text-text-tertiary uppercase font-medium">
-                                  • {reg.events.difficulty.replace("_", " ")}
-                                </span>
-                              )}
                             </div>
                             <h4 className="text-lg font-display uppercase tracking-tight group-hover:text-brand-red transition-colors">
                               {reg.events.title}

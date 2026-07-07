@@ -7,12 +7,11 @@ export function buildRegistrationConfirmationEmailHTML(
   eventTime,
   locationName,
   qrToken,
-  workoutType
+  isPaidEvent
 ) {
   // Free public API for generating QR code image
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrToken)}`;
 
-  const isPaidEvent = workoutType === "badminton";
   const paidNotice = isPaidEvent
     ? `
       <!-- Paid Event Notice -->

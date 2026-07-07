@@ -15,7 +15,6 @@ import {
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import { WORKOUT_TYPES } from "@/lib/constants";
 import { formatDate, formatTime } from "@/lib/utils";
 import { useSession } from "next-auth/react";
 
@@ -228,12 +227,7 @@ export default function UpcomingPreview({ initialEvents }) {
                             {event.title}
                           </h3>
 
-                          <Badge
-                            variant="outline"
-                            className="text-[10px] tracking-widest px-2 py-0.5 border-border-subtle/50"
-                          >
-                            {WORKOUT_TYPES[event.workout_type]}
-                          </Badge>
+
 
                           <div className="flex items-center gap-1.5 text-text-secondary text-xs font-medium">
                             <MapPin size={12} className="text-brand-red" />

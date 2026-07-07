@@ -28,7 +28,7 @@ export async function sendRegistrationConfirmationEmail(
   eventTime,
   locationName,
   qrToken,
-  workoutType
+  isPaid
 ) {
   console.log("[SMTP] Sending Event Registration Confirmation to:", to, "from:", FROM_EMAIL);
   try {
@@ -43,7 +43,7 @@ export async function sendRegistrationConfirmationEmail(
         eventTime,
         locationName,
         qrToken,
-        workoutType
+        isPaid
       ),
     });
     console.log("[SMTP] Event Confirmation Email sent successfully, messageId:", info.messageId);

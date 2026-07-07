@@ -188,10 +188,6 @@ async function sendEventNotificationToAllUsers(eventDoc) {
     // Get all registered users who are not admins
     const profiles = await Profile.find({ role: { $ne: "admin" } }).populate("userId");
 
-    // Translate constants to labels
-    const workoutTypeLabel = WORKOUT_TYPES[eventDoc.workoutType] || eventDoc.workoutType;
-    const difficultyLabel = DIFFICULTY_LEVELS[eventDoc.difficulty] || eventDoc.difficulty;
-
     // Send emails in parallel
     const emailPromises = profiles.map(async (profile) => {
       if (profile.userId && profile.userId.email) {
@@ -204,8 +200,6 @@ async function sendEventNotificationToAllUsers(eventDoc) {
             eventTime: timeStr,
             locationName: eventDoc.locationName,
             locationUrl: eventDoc.locationUrl,
-            workoutTypeLabel,
-            difficultyLabel,
             maxParticipants: eventDoc.maxParticipants,
             eventType: eventDoc.eventType,
             price: eventDoc.price,

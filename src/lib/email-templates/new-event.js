@@ -85,14 +85,6 @@ export function buildNewEventEmailHTML({
           <td style="padding:6px 0;font-size:13px;color:#FFFFFF;font-weight:600;vertical-align:top;">${locationDisplay}</td>
         </tr>
         <tr>
-          <td style="padding:6px 0;font-size:13px;color:#888888;width:100px;font-family:monospace;font-weight:600;vertical-align:top;">TYPE:</td>
-          <td style="padding:6px 0;font-size:13px;color:#FFFFFF;font-weight:600;vertical-align:top;">${workoutTypeLabel}</td>
-        </tr>
-        <tr>
-          <td style="padding:6px 0;font-size:13px;color:#888888;width:100px;font-family:monospace;font-weight:600;vertical-align:top;">LEVEL:</td>
-          <td style="padding:6px 0;font-size:13px;color:#FFFFFF;font-weight:600;vertical-align:top;">${difficultyLabel}</td>
-        </tr>
-        <tr>
           <td style="padding:6px 0;font-size:13px;color:#888888;width:100px;font-family:monospace;font-weight:600;vertical-align:top;">CAPACITY:</td>
           <td style="padding:6px 0;font-size:13px;color:#FFFFFF;font-weight:600;vertical-align:top;">${capacityStr}</td>
         </tr>

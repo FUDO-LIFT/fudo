@@ -201,24 +201,6 @@ export default function EventDetailPage() {
               </div>
             </div>
           </div>
-          <div className="flex items-start gap-3">
-            <Dumbbell size={18} className="text-brand-red shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm text-text-secondary">Type</p>
-              <p className="text-text-primary font-medium">
-                {WORKOUT_TYPES[event.workout_type]}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <BarChart3 size={18} className="text-brand-red shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm text-text-secondary">Level</p>
-              <p className="text-text-primary font-medium">
-                {DIFFICULTY_LEVELS[event.difficulty || "all_levels"]}
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Description */}

@@ -47,7 +47,7 @@ async function triggerConfirmationEmail(userId, eventId) {
       timeStr,
       eventDoc.locationName,
       profileDoc.qrToken,
-      eventDoc.workoutType
+      eventDoc.eventType === "paid"
     );
   } catch (err) {
     console.error("Failed to send registration confirmation email:", err);

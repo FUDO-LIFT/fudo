@@ -8,7 +8,6 @@ import { MapPin, ChevronDown, ChevronUp } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import { WORKOUT_TYPES } from "@/lib/constants";
 import { formatDate, formatTime } from "@/lib/utils";
 
 import { useEvents } from "@/hooks/useEvents";
@@ -18,9 +17,6 @@ const filters = [
   { key: "all", label: "All" },
   { key: "this_week", label: "This Week" },
   { key: "this_month", label: "This Month" },
-  { key: "strength", label: "Strength" },
-  { key: "powerlifting", label: "Powerlifting" },
-  { key: "beginner", label: "Beginner Friendly" },
 ];
 
 const cardVariants = {
@@ -45,15 +41,6 @@ export default function EventsPage() {
     }
     if (activeFilter === "this_month") {
       return isThisMonth(new Date(event.event_date));
-    }
-    if (activeFilter === "strength") {
-      return event.workout_type === "strength";
-    }
-    if (activeFilter === "powerlifting") {
-      return event.workout_type === "powerlifting";
-    }
-    if (activeFilter === "beginner") {
-      return event.difficulty === "beginner" || event.difficulty === "all_levels";
     }
     return true;
   });
@@ -196,9 +183,6 @@ export default function EventsPage() {
                         <h3 className="font-display text-xl leading-tight">
                           {event.title}
                         </h3>
-                        <Badge variant="outline">
-                          {WORKOUT_TYPES[event.workout_type]}
-                        </Badge>
                         <div className="flex items-center gap-1.5 text-text-secondary text-sm">
                           <MapPin size={14} />
                           <span>{event.location_name}</span>
